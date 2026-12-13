@@ -6,18 +6,14 @@
     name="viewport"
     content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
   />
-  <meta name="theme-color" content="#0b0e14" />
-  <meta
-    name="description"
-    content="비움 — 번뇌를 비우는 고요한 울림. Quiet your mind, release your worries."
-  />
-  <title>비움 — 3D 공중 부유 명상 목탁</title>
+  <meta name="theme-color" content="#14110f" />
+  <meta name="description" content="Unmind — Undo the noise in your head." />
+  <title>Unmind</title>
   <link rel="stylesheet" href="./style.css" />
   <script type="importmap">
     {
       "imports": {
         "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
         "three-mesh-bvh": "https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.7.8/build/index.module.js",
         "three-bvh-csg": "https://cdn.jsdelivr.net/npm/three-bvh-csg@0.0.17/build/index.module.js"
       }
@@ -25,11 +21,10 @@
   </script>
 </head>
 <body>
-  <main id="stage" class="stage" aria-label="비움 3D 공중 부유 명상 목탁">
+  <main id="stage" class="stage" aria-label="Unmind digital moktak">
     <header class="brand-header">
-      <h1 class="brand-title">비움</h1>
-      <p class="brand-subtitle">번뇌를 비우는 고요한 울림.</p>
-      <p class="brand-tagline">Quiet your mind, release your worries.</p>
+      <h1 class="brand-title">Unmind</h1>
+      <p class="brand-tagline">Undo the noise in your head.</p>
     </header>
 
     <div
@@ -40,19 +35,19 @@
       aria-label="탭하여 목탁 치기 또는 드래그하여 둘러보기"
     ></div>
 
-    <!-- 하단 글래스모피즘 기울기 효과 토글 버튼 (iOS 권한 요청 및 Android/태블릿/PC 토글 지원) -->
+    <!-- iOS Safari DeviceOrientation 권한 요청 버튼 (필요한 기기에서만 자동 노출) -->
     <button
       type="button"
       id="gyro-permission-btn"
       class="gyro-permission-btn"
-      aria-pressed="false"
-      aria-label="기울기 효과 켜기"
+      hidden
+      aria-label="기울기 센서 허용"
     >
       <span class="gyro-dot" aria-hidden="true"></span>
       <span id="gyro-btn-text">기울기 효과 켜기</span>
     </button>
 
-    <!-- iOS Safari 17.4+ Taptic Engine 햅틱 트리거용 숨김 스위치 -->
+    <!-- Hidden iOS Safari 17.4+ Taptic Engine haptic trigger -->
     <input
       type="checkbox"
       switch
