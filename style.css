@@ -1,0 +1,119 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background-color: #14110f;
+  background-image:
+    radial-gradient(circle at 50% 48%, #261f19 0%, #171310 52%, #0e0c0a 100%);
+  color: #f3ece2;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+    "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  touch-action: manipulation;
+}
+
+/* Subtle ambient vignette glow behind the moktak */
+.stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 54%,
+    rgba(229, 174, 114, 0.1) 0%,
+    rgba(229, 174, 114, 0.03) 28%,
+    rgba(0, 0, 0, 0) 62%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.brand-header {
+  position: fixed;
+  top: max(2rem, calc(env(safe-area-inset-top) + 1.5rem));
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(90vw, 560px);
+  text-align: center;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.brand-title {
+  font-size: clamp(1.75rem, 4.2vw, 2.5rem);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-indent: 0.14em;
+  color: #f6efe4;
+  line-height: 1.15;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45);
+}
+
+.brand-tagline {
+  margin-top: 0.55rem;
+  font-size: clamp(0.875rem, 2.2vw, 1rem);
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  color: rgba(236, 224, 207, 0.68);
+  line-height: 1.45;
+}
+
+.canvas-container {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  outline: none;
+  touch-action: manipulation;
+  z-index: 2;
+}
+
+.canvas-container canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: manipulation;
+}
+
+/* iOS Safari 17.4+ switch haptic trigger: keep in layout tree (never display: none) */
+.ios-haptic-control {
+  position: fixed;
+  top: 0;
+  left: -9999px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (max-height: 600px) {
+  .brand-header {
+    top: max(1rem, calc(env(safe-area-inset-top) + 0.75rem));
+  }
+
+  .brand-tagline {
+    margin-top: 0.3rem;
+  }
+}
