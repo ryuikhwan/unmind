@@ -14,12 +14,13 @@ body {
   height: 100dvh;
   overflow: hidden;
   overscroll-behavior: none;
-  background-color: #14110f;
+  background-color: #0b0e14;
   background-image:
-    radial-gradient(circle at 50% 48%, #28201a 0%, #171310 52%, #0e0c0a 100%);
-  color: #f3ece2;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
-    "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    radial-gradient(ellipse 68% 58% at 86% 6%, rgba(242, 189, 120, 0.16) 0%, rgba(214, 152, 86, 0.04) 40%, rgba(0, 0, 0, 0) 72%),
+    radial-gradient(circle at 50% 48%, #171d27 0%, #0f131b 52%, #090b10 100%);
+  color: #f4eee4;
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard",
+    "Noto Sans KR", "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   user-select: none;
@@ -36,24 +37,25 @@ body {
   touch-action: manipulation;
 }
 
-/* Subtle ambient vignette glow behind the moktak */
+/* 은은한 중앙 명상 빛무리 & 우측 상단 따뜻한 사선 광선 분위기 */
 .stage::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(
-    circle at 50% 53%,
-    rgba(229, 174, 114, 0.11) 0%,
-    rgba(229, 174, 114, 0.03) 28%,
-    rgba(0, 0, 0, 0) 64%
-  );
+  background:
+    radial-gradient(
+      circle at 50% 52%,
+      rgba(232, 178, 114, 0.085) 0%,
+      rgba(232, 178, 114, 0.025) 30%,
+      rgba(0, 0, 0, 0) 64%
+    );
   pointer-events: none;
   z-index: 1;
 }
 
 .brand-header {
   position: fixed;
-  top: max(2rem, calc(env(safe-area-inset-top) + 1.5rem));
+  top: max(2.25rem, calc(env(safe-area-inset-top) + 1.5rem));
   left: 50%;
   transform: translateX(-50%);
   width: min(90vw, 560px);
@@ -63,22 +65,32 @@ body {
 }
 
 .brand-title {
-  font-size: clamp(1.75rem, 4.2vw, 2.5rem);
+  font-size: clamp(1.85rem, 4.8vw, 2.45rem);
   font-weight: 500;
-  letter-spacing: 0.14em;
-  text-indent: 0.14em;
-  color: #f6efe4;
-  line-height: 1.15;
-  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45);
+  letter-spacing: 0.12em;
+  text-indent: 0.12em;
+  color: #f7f1e7;
+  line-height: 1.2;
+  text-shadow: 0 2px 26px rgba(0, 0, 0, 0.55);
+}
+
+.brand-subtitle {
+  margin-top: 0.55rem;
+  font-size: clamp(0.92rem, 2.5vw, 1.05rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: rgba(240, 232, 220, 0.84);
+  line-height: 1.45;
+  text-shadow: 0 1px 16px rgba(0, 0, 0, 0.45);
 }
 
 .brand-tagline {
-  margin-top: 0.55rem;
-  font-size: clamp(0.875rem, 2.2vw, 1rem);
+  margin-top: 0.22rem;
+  font-size: clamp(0.76rem, 2vw, 0.86rem);
   font-weight: 300;
-  letter-spacing: 0.04em;
-  color: rgba(236, 224, 207, 0.68);
-  line-height: 1.45;
+  letter-spacing: 0.03em;
+  color: rgba(214, 208, 198, 0.54);
+  line-height: 1.4;
 }
 
 .canvas-container {
@@ -103,54 +115,70 @@ body {
   touch-action: none;
 }
 
-/* iOS Safari 자이로스코프 권한 요청 미니멀 필 버튼 */
+/* 하단 글래스모피즘 알약형 기울기 효과 토글 버튼 */
 .gyro-permission-btn {
   position: fixed;
-  bottom: max(1.65rem, calc(env(safe-area-inset-bottom) + 1.15rem));
+  bottom: max(1.85rem, calc(env(safe-area-inset-bottom) + 1.25rem));
   left: 50%;
   transform: translateX(-50%);
   z-index: 15;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.62rem 1.15rem;
-  border: 1px solid rgba(242, 206, 162, 0.24);
+  gap: 0.52rem;
+  padding: 0.58rem 1.2rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 999px;
-  background: rgba(26, 21, 17, 0.72);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  color: rgba(246, 236, 222, 0.88);
+  background: rgba(28, 33, 42, 0.58);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: rgba(242, 237, 229, 0.88);
   font-family: inherit;
   font-size: 0.82rem;
   font-weight: 400;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.015em;
   cursor: pointer;
   touch-action: manipulation;
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.38);
-  transition: opacity 0.35s ease, transform 0.25s ease, border-color 0.25s ease;
+  box-shadow:
+    0 8px 28px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.2s ease,
+    box-shadow 0.25s ease;
 }
 
-.gyro-permission-btn[hidden] {
-  display: none;
+.gyro-permission-btn:hover {
+  background: rgba(38, 44, 56, 0.72);
+  border-color: rgba(240, 198, 140, 0.34);
 }
 
 .gyro-permission-btn:active {
   transform: translateX(-50%) scale(0.96);
-  border-color: rgba(242, 206, 162, 0.5);
 }
 
-.gyro-permission-btn.is-fading {
-  opacity: 0;
-  pointer-events: none;
-  transform: translateX(-50%) translateY(6px);
+.gyro-permission-btn.is-active {
+  background: rgba(42, 37, 32, 0.72);
+  border-color: rgba(240, 194, 130, 0.45);
+  box-shadow:
+    0 8px 28px rgba(0, 0, 0, 0.42),
+    0 0 18px rgba(236, 178, 102, 0.14),
+    inset 0 1px 0 rgba(255, 230, 190, 0.14);
 }
 
 .gyro-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #e9b472;
-  box-shadow: 0 0 10px rgba(233, 180, 114, 0.8);
+  background: #e5aa63;
+  box-shadow: 0 0 10px rgba(235, 176, 102, 0.85);
+  transition: background-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.gyro-permission-btn.is-active .gyro-dot {
+  background: #ffd38a;
+  box-shadow: 0 0 12px rgba(255, 211, 138, 1);
+  transform: scale(1.12);
 }
 
 /* iOS Safari 17.4+ switch haptic trigger: keep in layout tree (never display: none) */
@@ -162,12 +190,16 @@ body {
   pointer-events: none;
 }
 
-@media (max-height: 600px) {
+@media (max-height: 620px) {
   .brand-header {
     top: max(1rem, calc(env(safe-area-inset-top) + 0.75rem));
   }
 
-  .brand-tagline {
+  .brand-subtitle {
     margin-top: 0.3rem;
+  }
+
+  .gyro-permission-btn {
+    bottom: max(1rem, calc(env(safe-area-inset-bottom) + 0.75rem));
   }
 }
