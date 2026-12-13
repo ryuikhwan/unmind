@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="UTF-8" />
   <meta
@@ -13,7 +13,9 @@
   <script type="importmap">
     {
       "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three-mesh-bvh": "https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.7.8/build/index.module.js",
+        "three-bvh-csg": "https://cdn.jsdelivr.net/npm/three-bvh-csg@0.0.17/build/index.module.js"
       }
     }
   </script>
@@ -25,7 +27,25 @@
       <p class="brand-tagline">Undo the noise in your head.</p>
     </header>
 
-    <div id="canvas-container" class="canvas-container" role="button" tabindex="0" aria-label="Tap to strike the moktak"></div>
+    <div
+      id="canvas-container"
+      class="canvas-container"
+      role="button"
+      tabindex="0"
+      aria-label="탭하여 목탁 치기 또는 드래그하여 둘러보기"
+    ></div>
+
+    <!-- iOS Safari DeviceOrientation 권한 요청 버튼 (필요한 기기에서만 자동 노출) -->
+    <button
+      type="button"
+      id="gyro-permission-btn"
+      class="gyro-permission-btn"
+      hidden
+      aria-label="기울기 센서 허용"
+    >
+      <span class="gyro-dot" aria-hidden="true"></span>
+      <span id="gyro-btn-text">기울기 효과 켜기</span>
+    </button>
 
     <!-- Hidden iOS Safari 17.4+ Taptic Engine haptic trigger -->
     <input
