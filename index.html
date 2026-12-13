@@ -1,11 +1,10 @@
 <!DOCTYPE html>
 <html lang="ko">
+
 <head>
   <meta charset="UTF-8" />
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
-  />
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#14110f" />
   <meta name="description" content="Unmind — Undo the noise in your head." />
   <title>Unmind</title>
@@ -20,50 +19,29 @@
     }
   </script>
 </head>
+
 <body>
   <main id="stage" class="stage" aria-label="Unmind digital moktak">
     <header class="brand-header">
-      <h1 class="brand-title">Unmind</h1>
-      <p class="brand-tagline">Undo the noise in your head.</p>
+      <h1 class="brand-title">목탁</h1>
+      <p class="brand-tagline">물은 물이요 산은 산이로다</p>
     </header>
 
-    <div
-      id="canvas-container"
-      class="canvas-container"
-      role="button"
-      tabindex="0"
-      aria-label="탭하여 목탁 치기 또는 드래그하여 둘러보기"
-    ></div>
+    <div id="canvas-container" class="canvas-container" role="button" tabindex="0" aria-label="탭하여 목탁 치기 또는 드래그하여 둘러보기">
+    </div>
 
     <!-- iOS Safari DeviceOrientation 권한 요청 버튼 (필요한 기기에서만 자동 노출) -->
-    <button
-      type="button"
-      id="gyro-permission-btn"
-      class="gyro-permission-btn"
-      hidden
-      aria-label="기울기 센서 허용"
-    >
+    <button type="button" id="gyro-permission-btn" class="gyro-permission-btn" hidden aria-label="기울기 센서 허용">
       <span class="gyro-dot" aria-hidden="true"></span>
       <span id="gyro-btn-text">기울기 효과 켜기</span>
     </button>
 
     <!-- Hidden iOS Safari 17.4+ Taptic Engine haptic trigger -->
-    <input
-      type="checkbox"
-      switch
-      id="ios-haptic-switch"
-      class="ios-haptic-control"
-      aria-hidden="true"
-      tabindex="-1"
-    />
-    <label
-      for="ios-haptic-switch"
-      id="ios-haptic-label"
-      class="ios-haptic-control"
-      aria-hidden="true"
-    ></label>
+    <input type="checkbox" switch id="ios-haptic-switch" class="ios-haptic-control" aria-hidden="true" tabindex="-1" />
+    <label for="ios-haptic-switch" id="ios-haptic-label" class="ios-haptic-control" aria-hidden="true"></label>
   </main>
 
   <script type="module" src="./app.js"></script>
 </body>
+
 </html>
